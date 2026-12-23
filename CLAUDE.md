@@ -63,7 +63,7 @@ workflow.RenderContinuation(wf, issueCtx, turnNum, maxTurns)
 
 ## 테스트 작성 가이드
 
-- 유닛 테스트에서 Linear API는 인터페이스로 mock (`linearClient` interface)
+- 유닛 테스트에서 Linear API는 테스트 서버로 대체: `NewLinearClient("token", srv.URL, ...)` (`internal/tracker/linear_test.go` 참고)
 - `config.New(map[string]any{...})`로 인메모리 설정 생성
 - WORKFLOW.md 파일이 필요한 테스트: `t.TempDir()`에 임시 파일 생성
 - 상태명 테스트: 정규화된 소문자("plan review")와 원본 케이스("Plan Review") 모두 커버
